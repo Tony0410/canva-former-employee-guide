@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canva Former Employee Design Recovery Guide</title>
+  <meta name="description" content="A simple guide for Canva admins recovering or transferring designs from a former employee." />
+  <style>
+    :root {
+      --ink: #101820;
+      --muted: #59626d;
+      --paper: #fffaf0;
+      --paper-2: #f4ead6;
+      --canva-a: #00c4cc;
+      --canva-b: #7d2ae8;
+      --canva-c: #ffce4b;
+      --danger: #d94a38;
+      --ok: #147a55;
+      --card: rgba(255, 255, 255, 0.86);
+      --line: rgba(16, 24, 32, 0.14);
+      --shadow: 0 24px 70px rgba(16, 24, 32, 0.16);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at 10% 5%, rgba(0, 196, 204, 0.24), transparent 28rem),
+        radial-gradient(circle at 92% 8%, rgba(125, 42, 232, 0.22), transparent 30rem),
+        linear-gradient(135deg, var(--paper), var(--paper-2));
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(45deg, rgba(16,24,32,.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(16,24,32,.06) 25%, transparent 25%);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+
+    a { color: #5b1fb3; font-weight: 800; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 42px 0 24px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .hero-side,
+    section {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.72);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+    }
+
+    .hero-main {
+      padding: clamp(30px, 5vw, 58px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      right: -70px;
+      top: -80px;
+      border-radius: 45% 55% 58% 42%;
+      background: linear-gradient(135deg, var(--canva-a), var(--canva-b));
+      opacity: 0.18;
+      transform: rotate(18deg);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0, 196, 204, 0.12);
+      color: #045f65;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 0.78rem;
+    }
+
+    h1, h2, h3 { line-height: 1.05; margin: 0; }
+
+    h1 {
+      max-width: 850px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 7vw, 5.8rem);
+      letter-spacing: -0.07em;
+    }
+
+    .lede {
+      max-width: 760px;
+      margin: 22px 0 0;
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      color: #303944;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, var(--canva-b), var(--canva-a));
+      box-shadow: 0 12px 26px rgba(91,31,179,.22);
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .hero-side {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .status-card {
+      border-radius: 20px;
+      padding: 18px;
+      background: #101820;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -25px -45px auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      background: var(--canva-c);
+      opacity: .2;
+    }
+
+    .status-card strong {
+      display: block;
+      font-size: 2.35rem;
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+
+    .status-card span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255,255,255,.76);
+      font-weight: 700;
+    }
+
+    main { padding: 8px 0 52px; }
+
+    .quick-map {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 28px;
+    }
+
+    .quick-map a {
+      min-height: 88px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.74);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .quick-map a:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(16,24,32,.12);
+    }
+
+    .quick-map small {
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    section {
+      margin: 18px 0;
+      padding: clamp(22px, 4vw, 38px);
+    }
+
+    section h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.045em;
+      margin-bottom: 16px;
+    }
+
+    .section-intro {
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin: 0 0 22px;
+    }
+
+    .callout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px;
+      border-radius: 20px;
+      border: 2px solid rgba(255,206,75,.55);
+      background: rgba(255, 206, 75, .18);
+      margin: 18px 0;
+    }
+
+    .callout.danger {
+      border-color: rgba(217,74,56,.35);
+      background: rgba(217,74,56,.08);
+    }
+
+    .badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: white;
+      font-weight: 1000;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: white;
+      font-weight: 1000;
+      background: linear-gradient(135deg, var(--canva-b), var(--canva-a));
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .scenario {
+      padding: 20px;
+      border-radius: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scenario::before {
+      content: "";
+      display: block;
+      width: 62px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--canva-a), var(--canva-b));
+      margin-bottom: 16px;
+    }
+
+    .scenario h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .scenario p { color: var(--muted); margin: 0 0 12px; }
+
+    .scenario ul, .transfer-list {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    .scenario li, .transfer-list li { margin: 8px 0; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .mini-panel {
+      border-radius: 22px;
+      padding: 20px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .mini-panel h3 {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .yes { color: var(--ok); }
+    .no { color: var(--danger); }
+
+    .support-script {
+      padding: 20px;
+      border-radius: 22px;
+      background: #101820;
+      color: white;
+      font-size: 1.05rem;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .support-script p { margin: 0; }
+
+    footer {
+      padding: 22px 0 44px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .footer-box {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .print-note { display: none; }
+
+    @media (max-width: 900px) {
+      .hero, .scenario-grid, .split { grid-template-columns: 1fr; }
+      .quick-map { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 20px, 1120px); }
+      .quick-map { grid-template-columns: 1fr; }
+      .hero-main, .hero-side, section { border-radius: 20px; }
+      .steps li { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; color: black; }
+      body::before, .hero-actions, .quick-map { display: none; }
+      .wrap { width: 100%; }
+      .hero, .scenario-grid, .split { grid-template-columns: 1fr; }
+      .hero-main, .hero-side, section, .mini-panel, .scenario, .steps li {
+        box-shadow: none;
+        background: white;
+        border: 1px solid #bbb;
+        break-inside: avoid;
+      }
+      .print-note { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="kicker">Canva admin quick guide</div>
+        <h1>Recover designs from a former employee</h1>
+        <p class="lede">A plain-English guide for Canva admins who need to keep business designs accessible after someone leaves the organisation.</p>
+        <div class="hero-actions">
+          <a class="button" href="#scenario-a">Start with the safest path</a>
+          <a class="button secondary" href="javascript:window.print()">Print / save as PDF</a>
+        </div>
+      </div>
+      <aside class="hero-side" aria-label="Key facts">
+        <div class="status-card"><strong>5 days</strong><span>Canva waiting period after enabling ownership transfer</span></div>
+        <div class="status-card"><strong>30+ min</strong><span>Large transfers can take longer than half an hour</span></div>
+        <div class="status-card"><strong>14 days</strong><span>Documented deletion window for deleted Canva teams</span></div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="quick-map" aria-label="Page sections">
+      <a href="#prerequisites"><small>Step 1</small><strong>Check admin access</strong></a>
+      <a href="#scenario-a"><small>Scenario A</small><strong>User still listed</strong></a>
+      <a href="#scenario-b"><small>Scenario B</small><strong>User already removed</strong></a>
+      <a href="#what-transfers"><small>Reference</small><strong>What transfers</strong></a>
+    </nav>
+
+    <section id="prerequisites">
+      <h2>1. First: confirm admin access</h2>
+      <p class="section-intro">You need to be a Canva team owner/admin or organisation admin. This process mainly applies to Canva Teams, Canva Business, Canva Enterprise, and eligible Canva Education district teams.</p>
+      <div class="callout">
+        <div class="badge">!</div>
+        <div><strong>Turn on ownership transfer before removing anyone.</strong><br />Canva requires a 5-day waiting period after ownership transfer is enabled before content can be transferred.</div>
+      </div>
+      <ol class="steps">
+        <li>From Canva Home, select your profile icon.</li>
+        <li>Go to <strong>Settings</strong>.</li>
+        <li>Open the <strong>Controls</strong> tab.</li>
+        <li>Find <strong>Ownership transfer</strong>.</li>
+        <li>Toggle it on and confirm.</li>
+      </ol>
+    </section>
+
+    <section id="scenario-a">
+      <h2>2. Best case: the employee is still listed</h2>
+      <p class="section-intro">This is the safest path. Transfer the content while removing the user from the team.</p>
+      <ol class="steps">
+        <li>Go to <strong>Settings &gt; People</strong>.</li>
+        <li>Find the former employee.</li>
+        <li>Select the role dropdown next to their name.</li>
+        <li>Choose <strong>Remove from team</strong>.</li>
+        <li>Select <strong>Transfer designs and remove from team</strong>.</li>
+        <li>Confirm you have the person’s consent or appropriate privacy authority.</li>
+        <li>Choose the new owner.</li>
+        <li>Confirm the transfer. This action cannot be undone.</li>
+      </ol>
+      <div class="callout">
+        <div class="badge">✓</div>
+        <div>The new owner should check <strong>Projects</strong>, not just Home. Canva says transferred content appears in Projects, generally organised as it was before the transfer and retaining sharing permissions.</div>
+      </div>
+    </section>
+
+    <section id="scenario-b">
+      <h2>3. If the employee was already removed</h2>
+      <p class="section-intro">If someone was removed using “Remove from team only”, their owned team content may no longer be available through the normal admin transfer flow.</p>
+      <div class="scenario-grid">
+        <article class="scenario">
+          <h3>Try restoring the account path</h3>
+          <p>Check whether the person’s account can still be restored or re-added to the team using the original work email.</p>
+        </article>
+        <article class="scenario">
+          <h3>If they reappear in People</h3>
+          <p>Enable ownership transfer, wait five days if needed, then remove them again using the transfer option.</p>
+        </article>
+        <article class="scenario">
+          <h3>If designs still do not appear</h3>
+          <p>Contact Canva Support and request help recovering or transferring content owned by a former team member.</p>
+        </article>
+      </div>
+      <div class="callout danger">
+        <div class="badge">SSO</div>
+        <div>For Canva Enterprise / Organisations using SSO, you may need to reactivate or restore the user in your identity provider first.</div>
+      </div>
+    </section>
+
+    <section id="scenario-c">
+      <h2>4. If the account, team, or content looks deleted</h2>
+      <p class="section-intro">Canva documents a 14-day window for deleted teams before the team and related files are permanently deleted. For a deleted or inaccessible individual account, contact Canva Support quickly — recovery is not guaranteed.</p>
+      <div class="support-script">
+        <p><strong>Suggested support wording:</strong><br />“Former team member content needs to be restored or transferred. We are the team/organisation admin and need assistance recovering designs owned by this former employee’s work account.”</p>
+      </div>
+    </section>
+
+    <section id="what-transfers">
+      <h2>5. What transfers — and what does not</h2>
+      <div class="split">
+        <div class="mini-panel">
+          <h3 class="yes">✓ Included</h3>
+          <ul class="transfer-list">
+            <li>Folders</li>
+            <li>Designs</li>
+            <li>Templates</li>
+            <li>Videos and audio</li>
+            <li>Media uploads</li>
+            <li>Shared content owned by the removed member</li>
+          </ul>
+        </div>
+        <div class="mini-panel">
+          <h3 class="no">× Not included</h3>
+          <ul class="transfer-list">
+            <li>Comments</li>
+            <li>Activity history</li>
+            <li>Content the member could access but did not own</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="badge">→</div>
+        <div>Transferred content keeps its existing sharing permissions.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-box">
+      <div><strong>Canva Former Employee Design Recovery Guide</strong><br />Prepared as a simple internal reference page.</div>
+      <div>Sources: Canva Help Centre articles on transferring design ownership, managing members, restoring team access, and deleted team recovery.</div>
+    </div>
+  </footer>
+</body>
+</html>
